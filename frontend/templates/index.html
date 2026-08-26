@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineAgent Studio | Agentic Cinema Hackathon</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="studio-header">
+      <div class="brand">
+        <div class="logo-icon">🎬</div>
+        <div class="brand-text">
+          <h1>CineAgent <span>Studio</span></h1>
+          <p class="subtitle">Multi-Agent AI Network for Pre-Production & Virtual Backlot</p>
+        </div>
+      </div>
+      <div class="header-badges">
+        <span class="badge badge-gemini">✨ Powered by Gemini</span>
+        <span class="badge badge-mcp">🔌 MCP Tools Enabled</span>
+        <span id="systemStatus" class="badge badge-status">Ready</span>
+      </div>
+    </header>
+
+    <!-- Main Navigation Bar -->
+    <nav class="studio-nav">
+      <button class="nav-tab active" data-tab="tab-script">📜 Script Studio</button>
+      <button class="nav-tab" data-tab="tab-breakdown">🔍 Scene Breakdown</button>
+      <button class="nav-tab" data-tab="tab-storyboard">🎥 Storyboard Backlot</button>
+      <button class="nav-tab" data-tab="tab-audio">🎙️ Table-Read Studio</button>
+      <button class="nav-tab" data-tab="tab-logistics">📋 Call Sheet & Logistics</button>
+      <button class="nav-tab" data-tab="tab-mcp">🔌 MCP Partner Integrations</button>
+      <button class="nav-tab" data-tab="tab-logs">⚡ Agent Telemetry</button>
+    </nav>
+
+    <!-- Main Content Panels -->
+    <main class="studio-content">
+
+      <!-- TAB 1: Script Studio -->
+      <section id="tab-script" class="tab-panel active">
+        <div class="script-studio-grid">
+          <div class="panel-card editor-card">
+            <div class="card-header">
+              <h2>Screenplay Editor</h2>
+              <div class="card-actions">
+                <button id="btnLoadSample" class="btn btn-secondary">⚡ Load Cyberpunk Sample</button>
+                <button id="btnClear" class="btn btn-ghost">Clear</button>
+              </div>
+            </div>
+            <textarea id="scriptInput" class="script-textarea" placeholder="Paste your screenplay text here (Standard screenplay format or raw narrative)..."></textarea>
+            <div class="card-footer">
+              <button id="btnRunPipeline" class="btn btn-primary">
+                <span class="icon">🚀</span> Run Multi-Agent Pipeline
+              </button>
+            </div>
+          </div>
+
+          <div class="panel-card info-card">
+            <div class="card-header">
+              <h2>Agent Network Pipeline</h2>
+            </div>
+            <div class="agent-pipeline-flow">
+              <div class="agent-step" id="step-parser">
+                <div class="step-num">1</div>
+                <div class="step-details">
+                  <h4>Script Breakdown Agent</h4>
+                  <p>Extracts scene sluglines, locations, characters, emotional arcs, and props.</p>
+                </div>
+                <div class="step-status">Idle</div>
+              </div>
+              <div class="agent-step" id="step-storyboard">
+                <div class="step-num">2</div>
+                <div class="step-details">
+                  <h4>Storyboard & VFX Agent</h4>
+                  <p>Generates cinematographic camera shot panels & Imagen 3 visual prompts.</p>
+                </div>
+                <div class="step-status">Idle</div>
+              </div>
+              <div class="agent-step" id="step-audio">
+                <div class="step-num">3</div>
+                <div class="step-details">
+                  <h4>Audio Table-Read Agent</h4>
+                  <p>Configures multi-speaker TTS personas and dialogue rehearsal tracks.</p>
+                </div>
+                <div class="step-status">Idle</div>
+              </div>
+              <div class="agent-step" id="step-logistics">
+                <div class="step-num">4</div>
+                <div class="step-details">
+                  <h4>Production Logistics Agent</h4>
+                  <p>Computes call sheets, shot lists, budget estimates, & MCP metrics.</p>
+                </div>
+                <div class="step-status">Idle</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Scene Breakdown -->
+      <section id="tab-breakdown" class="tab-panel">
+        <div class="panel-header">
+          <h2>Parsed Screenplay & Scene Manifest</h2>
+          <span id="breakdownMeta" class="meta-label">No script loaded yet</span>
+        </div>
+        <div id="breakdownContainer" class="scene-grid">
+          <div class="empty-state">
+            <p>Run the Multi-Agent Pipeline on the Script Studio tab to inspect parsed scenes.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: Storyboard Backlot -->
+      <section id="tab-storyboard" class="tab-panel">
+        <div class="panel-header">
+          <h2>Visual Storyboard & Camera Shot Panels</h2>
+          <span id="storyboardMeta" class="meta-label">0 Panels</span>
+        </div>
+        <div id="storyboardContainer" class="storyboard-grid">
+          <div class="empty-state">
+            <p>Storyboards will be generated automatically when you process a script.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: Table-Read Studio -->
+      <section id="tab-audio" class="tab-panel">
+        <div class="panel-header">
+          <h2>Voice Rehearsal & Dialogue Table-Read</h2>
+          <button id="btnPlayAllAudio" class="btn btn-secondary">▶️ Play Full Cast Table-Read</button>
+        </div>
+        <div class="audio-studio-layout">
+          <div class="voice-roster-card panel-card">
+            <h3>Cast Voice Profiles</h3>
+            <div id="voiceProfiles" class="voice-list">
+              <div class="empty-state">Run pipeline to assign cast voice personas.</div>
+            </div>
+          </div>
+          <div class="dialogue-tracks-card panel-card">
+            <h3>Dialogue Rehearsal Script</h3>
+            <div id="dialogueTracks" class="track-list">
+              <div class="empty-state">No dialogue loaded.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: Call Sheet & Logistics -->
+      <section id="tab-logistics" class="tab-panel">
+        <div class="logistics-grid">
+          <div class="panel-card callsheet-card">
+            <div class="card-header">
+              <h2>Studio Call Sheet</h2>
+              <span id="callsheetTitle" class="badge">Draft</span>
+            </div>
+            <div id="callsheetContent">
+              <div class="empty-state">Run pipeline to build shooting call sheet.</div>
+            </div>
+          </div>
+
+          <div class="panel-card budget-card">
+            <div class="card-header">
+              <h2>Budget Breakdown</h2>
+            </div>
+            <div id="budgetContent">
+              <div class="empty-state">No budget data available.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card mcp-card">
+          <div class="card-header">
+            <h2>Model Context Protocol (MCP) Tools & Partner Telemetry</h2>
+          </div>
+          <div class="mcp-actions-row">
+            <button class="btn btn-ghost" onclick="triggerMcp('clickhouse_query_logs')">📊 Run ClickHouse Logs Query</button>
+            <button class="btn btn-ghost" onclick="triggerMcp('grafana_push_telemetry')">📈 Stream Grafana Metrics</button>
+            <button class="btn btn-ghost" onclick="triggerMcp('replit_trigger_workflow')">🚀 Trigger Replit VFX Workflow</button>
+          </div>
+          <div id="mcpOutput" class="mcp-output-box">
+            Click an MCP action button above to test partner tool execution.
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: MCP Partner Integrations -->
+      <section id="tab-mcp" class="tab-panel">
+        <div class="panel-card mcp-card">
+          <div class="card-header">
+            <h2>Model Context Protocol (MCP) Tools & Partner Telemetry Bridge</h2>
+            <span class="badge badge-mcp">ClickHouse | Grafana | Replit</span>
+          </div>
+          <p style="color:#8899ac; font-size:0.9rem; margin-bottom:1rem;">
+            Test partner integrations required by the Agentic Cinema Hackathon challenge. Click any tool button to trigger the MCP bridge execution.
+          </p>
+          <div class="mcp-actions-row">
+            <button class="btn btn-primary" onclick="triggerMcp('clickhouse_query_logs')">📊 Run ClickHouse SQL Query</button>
+            <button class="btn btn-primary" onclick="triggerMcp('grafana_push_telemetry')">📈 Stream Grafana Metrics</button>
+            <button class="btn btn-primary" onclick="triggerMcp('replit_trigger_workflow')">🚀 Trigger Replit Cloud Workflow</button>
+          </div>
+          <div id="mcpOutput" class="mcp-output-box">
+            Click an MCP action button above to test partner tool execution.
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 7: Agent Telemetry -->
+      <section id="tab-logs" class="tab-panel">
+        <div class="panel-card log-card">
+          <div class="card-header">
+            <h2>Agent Execution & Telemetry Log Stream</h2>
+            <button id="btnClearLogs" class="btn btn-ghost">Clear Log Stream</button>
+          </div>
+          <pre id="logStream" class="log-stream">Waiting for multi-agent execution...</pre>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
